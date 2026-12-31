@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,5 +18,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/categories', [CategoryController::class, 'index'])
+    ->middleware(['auth', 'role:admin,staff'])
+    ->name('categories.index');
+
+Route::resource('categories', CategoryController::class)
+    ->except(['index', 'show'])
+    ->middleware(['auth', 'role:admin']);
 
 require __DIR__.'/auth.php';
